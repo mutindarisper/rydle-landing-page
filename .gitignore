@@ -40,3 +40,8 @@ dist-ssr
 /out/
 next-env.d.ts
 *.tsbuildinfo
+
+# Cloudflare
+/.open-next/
+/.wrangler/
+.dev.vars*
