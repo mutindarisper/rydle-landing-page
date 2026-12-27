@@ -10,9 +10,9 @@ type StatusPillProps = { tone: keyof typeof tones; children: string }
 export function StatusPill({ tone, children }: StatusPillProps) {
   return (
     <span
-      className={`inline-block rounded-[20px] px-2 py-[5px] text-[11px] leading-[13px] font-bold whitespace-nowrap transition-colors ${tones[tone]}`}
+      className={`inline-block rounded-[20px] px-2 py-1.25 text-[11px] leading-3.25 font-bold whitespace-nowrap transition-colors ${tones[tone]}`}
     >
-      <span aria-hidden className="mr-[3px] inline-block size-2 rounded-full bg-current" />
+      <span aria-hidden className="mr-0.75 inline-block size-2 rounded-full bg-current" />
       {children}
     </span>
   )

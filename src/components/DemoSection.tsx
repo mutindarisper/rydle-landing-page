@@ -15,13 +15,13 @@ export function DemoSection() {
     <section
       id="demo"
       aria-labelledby="demo-title"
-      className="bg-ink px-gutter pt-12 pb-16 text-white lg:pt-[69px] lg:pb-[97px]"
+      className="bg-ink px-gutter pt-12 pb-16 text-white lg:pt-17.25 lg:pb-24.25"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <DisplayHeading
           id="demo-title"
-          lines={['One delivery.', 'Three screens.']}
-          className="[--display-leading:1.04] [--display-pad:0em]"
+          lines={['One delivery', 'Three screens']}
+          className="py-0"
         />
         <p className="max-w-83 text-[17px] leading-7 text-mist lg:mr-[min(6.25cqw,89px)] lg:w-83 lg:shrink-0 lg:text-[19px] lg:leading-7.5">
           Tap a stage of this sample order. The business, the rider and the customer all see it
@@ -32,7 +32,7 @@ export function DemoSection() {
       <div
         role="group"
         aria-label="Stage of the sample order"
-        className="mt-10 grid grid-cols-2 gap-2 lg:mt-[53px] lg:grid-cols-4"
+        className="mt-10 grid grid-cols-2 gap-2 lg:mt-13.25 lg:grid-cols-4"
       >
         {demoStages.map(({ label }, index) => (
           <button
@@ -40,7 +40,7 @@ export function DemoSection() {
             type="button"
             aria-pressed={index === stageIndex}
             onClick={() => setStageIndex(index)}
-            className="h-[55px] cursor-pointer rounded-lg bg-panel px-4 text-left text-[15px] font-bold transition-colors hover:bg-[#2c4139] focus-visible:outline-white aria-pressed:bg-brand aria-pressed:text-ink sm:text-[17px]"
+            className="h-13.75 cursor-pointer rounded-full bg-panel px-2 text-center text-[15px] font-bold transition-colors hover:bg-[#2c4139] focus-visible:outline-white aria-pressed:bg-brand aria-pressed:text-ink sm:text-[17px]"
           >
             {label}
           </button>
@@ -51,9 +51,9 @@ export function DemoSection() {
         {`${stage.label}. The customer sees: ${stage.customer.message}`}
       </p>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-[51px] xl:grid-cols-[minmax(0,2.69fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12.75 xl:grid-cols-[minmax(0,2.69fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <Screen title="The business" className="@container md:col-span-2 xl:col-span-1">
-          <BusinessScreen view={stage.business} />
+          <BusinessScreen view={stage.business} shortMapMarker={stage.customer.marker} />
         </Screen>
         <Screen title="The rider">
           <RiderScreen delivery={stage.rider} />
@@ -71,8 +71,8 @@ type ScreenProps = { title: string; className?: string; children: React.ReactNod
 function Screen({ title, className = '', children }: ScreenProps) {
   return (
     <article className={`flex min-w-0 flex-col gap-3.5 ${className}`}>
-      <h3 className="text-[19px] leading-[23px] font-bold">{title}</h3>
-      <div className="flex-1 overflow-hidden rounded-3xl bg-white text-sm leading-[17px] text-app-text">
+      <h3 className="text-[19px] leading-5.75 font-bold">{title}</h3>
+      <div className="flex-1 overflow-hidden rounded-3xl bg-white text-sm leading-4.25 text-app-text">
         {children}
       </div>
     </article>

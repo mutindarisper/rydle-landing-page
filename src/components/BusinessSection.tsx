@@ -16,8 +16,8 @@ export function BusinessSection() {
       className="flex flex-col gap-10 px-gutter py-16 lg:flex-row lg:items-center lg:justify-between lg:py-24"
     >
       <div className="shrink-0">
-        <DisplayHeading id="businesses-title" lines={['Run it all from', 'one place.']} />
-        <p className="mt-[11px] text-[17px] leading-7 lg:text-[19px] lg:leading-7.5">
+        <DisplayHeading id="businesses-title" lines={['Run it all from', 'one place']} />
+        <p className="mt-2.75 text-[17px] leading-7 lg:text-[19px] lg:leading-7.5">
           Your business at the centre, <br />
           every delivery in view.
         </p>

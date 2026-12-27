@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Montserrat } from 'next/font/google'
+import { Archivo, Geist } from 'next/font/google'
 import { SITE_URL } from '../lib/links'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const montserrat = Montserrat({
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
+const archivo = Archivo({
   subsets: ['latin'],
   style: 'italic',
-  weight: '800',
-  variable: '--font-montserrat',
+  axes: ['wdth'],
+  variable: '--font-archivo',
 })
 
 const title = 'Rydle: Delivery Management Software for Businesses'
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${montserrat.variable}`}
+      className={`${geist.variable} ${archivo.variable}`}
     >
       <body>{children}</body>
     </html>

@@ -33,7 +33,7 @@ export default function KenyaPage() {
       <Header />
       <main>
         <Hero
-          lines={['Order in.', 'Boda out.']}
+          lines={['Order in', 'Boda out']}
           lead="Delivery management software for Kenyan businesses with their own riders."
         >
           Assign each order to a rider, follow them on the map, and let your customer see when

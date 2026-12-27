@@ -27,13 +27,13 @@ export function KenyaSection() {
     >
       <DisplayHeading
         id="kenya-title"
-        lines={['Fits how you', 'deliver now.']}
+        lines={['Fits how you', 'deliver now']}
         className="shrink-0 self-start"
       />
       <ul className="grid w-full gap-x-8 gap-y-8 border-t-2 border-ink pt-8 sm:grid-cols-2 lg:w-[56.2%]">
         {points.map(({ title, text }) => (
           <li key={title}>
-            <h3 className="text-[19px] leading-[25px] font-bold">{title}</h3>
+            <h3 className="text-[19px] leading-6.25 font-bold">{title}</h3>
             <p className="mt-2 text-[17px] leading-7">{text}</p>
           </li>
         ))}

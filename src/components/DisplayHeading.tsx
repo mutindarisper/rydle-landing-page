@@ -1,7 +1,7 @@
 type DisplayHeadingProps = {
   as?: 'h1' | 'h2'
   id?: string
-  /** Always two: the `display` utility is sized for exactly that. */
+  /** Neither line wraps, so keep them short enough for a phone. */
   lines: [string, string]
   className?: string
 }

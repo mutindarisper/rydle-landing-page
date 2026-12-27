@@ -3,7 +3,7 @@
 The marketing page for [Rydle](https://getrydle.app), built with Next.js (App Router), TypeScript and Tailwind CSS v4.
 
 - `npm run dev`: start the dev server
-- `npm run build`: type-check and build for production
+- `npm run build`: type-check and build for production, including the files Cloudflare needs
 - `npm run start`: serve the production build
 - `npm run lint`: run ESLint
 
@@ -17,7 +17,7 @@ The site runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/c
 | Setting | Value |
 | --- | --- |
 | Production branch | `main` |
-| Build command | `npm run cf:build` |
+| Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 | Preview command | `npx wrangler preview` |
 
