@@ -13,9 +13,13 @@ export function CustomerPanel() {
       className="bg-mint py-16 pr-gutter pl-gutter lg:pt-[95px] lg:pb-[97px] lg:pl-12"
     >
       <DisplayHeading id="customers-title" lines={['Ask once.', 'See it live.']} />
+      <p className="mt-4 max-w-[500px] text-[17px] text-pretty leading-7 lg:text-[19px] lg:leading-7.5">
+        Send a tracking link and customers can follow their rider, see how long is left, and call if
+        they need to. No app to install.
+      </p>
 
       <div className="max-w-[530px]">
-        <p className="mt-10 w-fit rounded-3xl rounded-bl-[4px] bg-white px-6 py-[19px] text-xl leading-7 font-bold sm:text-[23px] lg:mt-[65px]">
+        <p className="mt-10 w-fit rounded-3xl rounded-bl-[4px] bg-white px-6 py-[19px] text-xl leading-7 font-bold sm:text-[23px] lg:mt-10">
           Where’s my order?
         </p>
 

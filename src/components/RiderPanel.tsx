@@ -17,6 +17,10 @@ export function RiderPanel() {
       className="bg-sun py-16 pr-gutter pl-gutter lg:pt-[95px] lg:pr-12 lg:pb-[119px]"
     >
       <DisplayHeading id="riders-title" lines={['Off shift.', 'Off the map.']} />
+      <p className="mt-4 max-w-[500px] text-[17px] text-pretty leading-7 lg:text-[19px] lg:leading-7.5">
+        Riders decide when they’re online. While they are, you can see who’s nearby and ready to go.
+        When they switch off, so does location sharing.
+      </p>
 
       <div className="relative mt-10 max-w-[652px]">
         <div className="relative mx-auto w-[91%] overflow-hidden rounded-3xl">
