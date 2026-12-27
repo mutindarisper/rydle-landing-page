@@ -6,11 +6,13 @@ import { useState } from 'react'
 import logo from '../assets/logo-rydle.svg'
 import { links } from '../lib/links'
 
+// The demo and FAQs are on every page; the rest are only on the homepage.
 const navItems = [
-  { label: 'See it work', href: '/#demo' },
+  { label: 'How it works', href: '#demo' },
   { label: 'Businesses', href: '/#businesses' },
   { label: 'Riders', href: '/#riders' },
   { label: 'Customers', href: '/#customers' },
+  { label: 'FAQs', href: '#faqs' },
 ]
 
 const ctaClasses =
@@ -36,7 +38,7 @@ export function Header() {
         aria-controls="main-nav"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Menu"
-        className="order-last -mr-2.5 flex size-11 cursor-pointer items-center justify-center md:hidden"
+        className="order-last -mr-2.5 flex size-11 cursor-pointer items-center justify-center lg:hidden"
       >
         <svg
           aria-hidden
@@ -55,14 +57,14 @@ export function Header() {
       <nav
         id="main-nav"
         aria-label="Main navigation"
-        className={`${isOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col md:ml-auto border-t border-rule bg-paper px-gutter py-3 shadow-lg md:static md:flex md:flex-row md:gap-6 md:border-0 md:p-0 md:shadow-none`}
+        className={`${isOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col lg:ml-auto border-t border-rule bg-paper px-gutter py-3 shadow-lg lg:static lg:flex lg:flex-row lg:gap-6 lg:border-0 lg:p-0 lg:shadow-none`}
       >
         {navItems.map(({ label, href }) => (
           <a
             key={label}
             href={href}
             onClick={() => setIsOpen(false)}
-            className="py-3 text-[15px] leading-4.5 font-semibold underline-offset-4 hover:underline"
+            className="py-3 text-[15px] leading-4.5 underline-offset-4 hover:underline"
           >
             {label}
           </a>
@@ -76,7 +78,7 @@ export function Header() {
           one in the menu fits. */}
       <a
         href={links.signUp}
-        className={`ml-auto hidden h-11 px-4 text-[15px] whitespace-nowrap min-[360px]:flex md:ml-6 md:px-5 ${ctaClasses}`}
+        className={`ml-auto hidden h-11 px-4 text-[15px] whitespace-nowrap min-[360px]:flex lg:ml-6 lg:px-5 ${ctaClasses}`}
       >
         Get started
       </a>
