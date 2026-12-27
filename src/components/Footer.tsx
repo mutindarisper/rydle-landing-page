@@ -14,6 +14,9 @@ export function Footer() {
         <a href={`mailto:${links.support}`} className={linkClasses}>
           {links.support}
         </a>
+        <Link href="/pricing" className={linkClasses}>
+          Pricing
+        </Link>
         <Link href="/kenya" className={linkClasses}>
           Kenya
         </Link>

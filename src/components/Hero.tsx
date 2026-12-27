@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import backdrop from '../assets/hero-backdrop-tile.svg'
 import city from '../assets/hero-city-tile.svg'
 import rider from '../assets/illustration-delivery-rider.svg'
@@ -45,7 +46,15 @@ export function Hero({ lines, lead, children }: HeroProps) {
           <p className="mt-2 max-w-93 text-[17px] leading-7 font-medium lg:text-[19px] lg:leading-7.5">
             {children}
           </p>
-          <SignUpLink className="mt-6" />
+          <div className="mt-6 flex flex-wrap gap-2 sm:gap-3 max-sm:*:h-12 max-sm:*:w-auto max-sm:*:px-5 max-sm:*:text-[15px]">
+            <SignUpLink />
+            <Link
+              href="/pricing"
+              className="flex h-15 items-center justify-center rounded-full border-2 border-ink px-8 text-[17px] font-bold transition-colors hover:bg-ink hover:text-white focus-visible:outline-ink"
+            >
+              View pricing
+            </Link>
+          </div>
         </div>
 
         {/* The wheels hang 20px over the road below, hence the z-index. */}

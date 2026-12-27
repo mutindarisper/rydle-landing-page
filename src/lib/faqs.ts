@@ -41,3 +41,24 @@ export const kenyaFaqs: Faq[] = [
       'Our privacy policy is written with reference to the Kenya Data Protection Act, 2019. A rider’s location is collected only while they are online, and it stops when they go offline.',
   },
 ]
+
+export const pricingFaqs: Faq[] = [
+  {
+    question: 'Can I change my plan later?',
+    answer: 'Yes. Move to a bigger plan when you take on more riders, or a smaller one if you have fewer.',
+  },
+  {
+    question: 'Can I cancel my subscription?',
+    answer: 'Yes, at any time. Plans are monthly, with no long-term contract.',
+  },
+  {
+    question: 'Do I need to own a fleet of bikes?',
+    answer:
+      'No. Rydle works with the riders you already have, whether the bikes are yours or theirs. It does not supply riders.',
+  },
+  {
+    question: 'Can customers track their orders?',
+    answer:
+      'Yes, on every plan. You send them a tracking link, and it opens in the browser on their phone.',
+  },
+]

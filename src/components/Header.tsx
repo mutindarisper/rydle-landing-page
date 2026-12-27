@@ -2,16 +2,18 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import logo from '../assets/logo-rydle.svg'
 import { links } from '../lib/links'
 
-// The demo and FAQs are on every page; the rest are only on the homepage.
+// Every page has its own FAQs, and all but the pricing page have the demo.
 const navItems = [
   { label: 'How it works', href: '#demo' },
   { label: 'Businesses', href: '/#businesses' },
   { label: 'Riders', href: '/#riders' },
   { label: 'Customers', href: '/#customers' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'FAQs', href: '#faqs' },
 ]
 
@@ -20,6 +22,7 @@ const ctaClasses =
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
+  const pathname = usePathname()
 
   return (
     <header
@@ -60,14 +63,15 @@ export function Header() {
         className={`${isOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col lg:ml-auto border-t border-rule bg-paper px-gutter py-3 shadow-lg lg:static lg:flex lg:flex-row lg:gap-6 lg:border-0 lg:p-0 lg:shadow-none`}
       >
         {navItems.map(({ label, href }) => (
-          <a
+          <Link
             key={label}
-            href={href}
+            href={href === '#demo' && pathname === '/pricing' ? '/#demo' : href}
+            aria-current={href === pathname ? 'page' : undefined}
             onClick={() => setIsOpen(false)}
-            className="py-3 text-[15px] leading-4.5 underline-offset-4 hover:underline"
+            className="py-3 text-[15px] leading-4.5 underline-offset-4 hover:underline aria-[current=page]:font-bold"
           >
             {label}
-          </a>
+          </Link>
         ))}
         <a href={links.signUp} className={`my-3 flex h-13 text-[17px] min-[360px]:hidden ${ctaClasses}`}>
           Get started
