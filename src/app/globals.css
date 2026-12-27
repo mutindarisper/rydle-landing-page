@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  /* Page palette */
+  --color-ink: #0d1412;
+  --color-paper: #fdfdfd;
+  --color-brand: #0fc571;
+  --color-sun: #ffc52d;
+  --color-mint: #d0f2e2;
+  --color-rule: #c6d0cc;
+  --color-mist: #c7d3ce;
+  --color-panel: #20302a;
+
+  /* The app screens pictured on the page */
+  --color-app-green: #207d47;
+  --color-app-text: #121a2a;
+  --color-app-muted: #596372;
+  --color-app-line: #dddddd;
+  --color-app-neutral: #eff0f1;
+  --color-app-pending: #fbf1ba;
+  --color-app-pending-text: #784800;
+
+  /* Page margin: 73px in the design, shrinking on small screens, and growing
+     past 1425px so that the content stays 1279px wide. Measured against the
+     page rather than the viewport, whose width includes the scrollbar. */
+  --spacing-gutter: max(clamp(20px, 5.13cqw, 73px), calc((100cqw - 1279px) / 2));
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    container-type: inline-size;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/*
+ * The wide italic headline: Montserrat squashed to 83.33% of its height. A
+ * transform doesn't change the space an element takes up, so the negative
+ * margin gives back what the squash frees. That needs the height, which is why
+ * every headline is exactly two unwrapped lines.
+ */
+@utility display {
+  --display-leading: 0.831;
+  --display-pad: 0.107em;
+  padding-block: var(--display-pad);
+  margin-bottom: calc(
+    (2em * var(--display-leading) + 2 * var(--display-pad)) * -0.1667
+  );
+  font-family: var(--font-display);
+  font-size: min(10.8vw, max(50px, 4.97vw), 70.8px);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: var(--display-leading);
+  white-space: nowrap;
+  transform: scaleY(0.8333);
+  transform-origin: 0 0;
+}
+
+@utility display-hero {
+  --display-leading: 0.792;
+  --display-pad: 0.115em;
+  font-size: min(14vw, max(104px, 11.12vw), 158.4px);
+  letter-spacing: -0.035em;
+}
+
+/*
+ * A strip of the hero that travels past the rider. It is one tile wider than
+ * the page and moves by exactly one tile, so the loop has no visible join.
+ * `--offset` is how far into the tile the page's left edge starts.
+ */
+@utility scenery {
+  --offset: 0px;
+  position: absolute;
+  left: calc(var(--offset) * -1);
+  width: calc(100% + var(--offset) + var(--tile));
+  background-repeat: repeat-x;
+  animation: scenery var(--duration) linear infinite;
+  will-change: transform;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes scenery {
+  to {
+    transform: translateX(calc(var(--tile) * -1));
+  }
+}
+
+/* 90px dashes every 160px. */
+@utility lane-markings {
+  background-image: linear-gradient(to right, #fff 90px, transparent 90px);
+  background-size: 160px 100%;
+}
+
+/* Streaks of wind behind the scooter. */
+@utility speed-line {
+  position: absolute;
+  height: max(4px, 2.1%);
+  border-radius: 9999px;
+  background: #fff;
+  animation: speed-line 0.9s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes speed-line {
+  from {
+    transform: translateX(20%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-80%);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,68 @@
+import Image from 'next/image'
+import backdrop from '../assets/hero-backdrop-tile.svg'
+import city from '../assets/hero-city-tile.svg'
+import rider from '../assets/illustration-delivery-rider.svg'
+import { DisplayHeading } from './DisplayHeading'
+import { SignUpLink } from './SignUpLink'
+
+export function Hero() {
+  return (
+    <>
+      <section
+        aria-labelledby="hero-title"
+        className="relative min-h-[660px] bg-brand px-gutter pt-10 lg:min-h-[800px] lg:pt-15"
+      >
+        {/* Two layers of city going by, the far one slower. */}
+        <div aria-hidden className="absolute inset-0 overflow-hidden">
+          <div
+            className="scenery bottom-0 h-[250px] [--duration:72s] [--tile:1610px]"
+            style={{ backgroundImage: `url("${backdrop.src}")` }}
+          />
+          <div
+            className="scenery bottom-0 h-[190px] [--duration:21.5s] [--offset:91px] [--tile:1701px]"
+            style={{ backgroundImage: `url("${city.src}")` }}
+          />
+        </div>
+
+        <div className="relative">
+          <DisplayHeading
+            as="h1"
+            id="hero-title"
+            lines={['From order', 'to doorstep.']}
+            className="display-hero"
+          />
+          <p className="mt-3 max-w-93 text-[17px] leading-7 font-medium lg:mt-2 lg:text-[19px] lg:leading-7.5">
+            Rydle puts your orders, your riders and your customers on the same delivery, so nobody
+            has to call and ask where it is.
+          </p>
+          <SignUpLink className="mt-6" />
+        </div>
+
+        {/* The wheels hang 20px over the road below, hence the z-index. */}
+        <div className="absolute right-5 -bottom-3 z-10 w-[250px] sm:right-[max(20px,calc(var(--spacing-gutter)+3cqw))] lg:right-[calc(var(--spacing-gutter)+107px)] lg:-bottom-5 lg:w-[416px]">
+          <span aria-hidden className="speed-line top-[19%] right-[94%] w-[19%]" />
+          <span
+            aria-hidden
+            className="speed-line top-[52%] right-full w-[26%] [animation-delay:-0.6s]"
+          />
+          <span
+            aria-hidden
+            className="speed-line top-[74%] right-[97%] w-[15%] [animation-delay:-0.3s]"
+          />
+          <Image
+            src={rider}
+            loading="eager"
+            alt="Delivery rider on a scooter"
+            width={416}
+            height={336}
+            className="relative h-auto w-full"
+          />
+        </div>
+      </section>
+
+      <div aria-hidden className="relative h-25 overflow-hidden bg-ink">
+        <div className="lane-markings scenery top-[47px] h-1.5 [--duration:0.7s] [--offset:-17px] [--tile:160px]" />
+      </div>
+    </>
+  )
+}
