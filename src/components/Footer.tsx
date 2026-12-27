@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import logo from '../assets/logo-rydle-light.svg'
 import { links } from '../lib/links'
 
@@ -13,6 +14,9 @@ export function Footer() {
         <a href={`mailto:${links.support}`} className={linkClasses}>
           {links.support}
         </a>
+        <Link href="/kenya" className={linkClasses}>
+          Kenya
+        </Link>
         <a href={links.terms} className={linkClasses}>
           Terms of Service
         </a>

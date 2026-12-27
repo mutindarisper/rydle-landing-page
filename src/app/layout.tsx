@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Montserrat } from 'next/font/google'
+import { SITE_URL } from '../lib/links'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -10,14 +11,16 @@ const montserrat = Montserrat({
   variable: '--font-montserrat',
 })
 
-const title = 'Rydle: From order to doorstep'
+const title = 'Rydle: Delivery Management Software for Businesses'
 const description =
-  'Rydle puts your orders, your riders and your customers on the same delivery, so nobody has to call and ask where it is.'
+  'Delivery management software for businesses with their own riders. Assign orders, follow riders live and let customers track every delivery.'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title,
   description,
-  openGraph: { type: 'website', title, description },
+  openGraph: { type: 'website', siteName: 'Rydle', url: '/', title, description },
+  twitter: { card: 'summary_large_image' },
 }
 
 export const viewport: Viewport = { themeColor: '#0fc571' }

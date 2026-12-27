@@ -5,7 +5,15 @@ import rider from '../assets/illustration-delivery-rider.svg'
 import { DisplayHeading } from './DisplayHeading'
 import { SignUpLink } from './SignUpLink'
 
-export function Hero() {
+type HeroProps = {
+  /** At most as wide as "to doorstep.", which is what the type size allows. */
+  lines: [string, string]
+  /** Says plainly what Rydle is, for people and search engines alike. */
+  lead: string
+  children: React.ReactNode
+}
+
+export function Hero({ lines, lead, children }: HeroProps) {
   return (
     <>
       <section
@@ -28,12 +36,14 @@ export function Hero() {
           <DisplayHeading
             as="h1"
             id="hero-title"
-            lines={['From order', 'to doorstep.']}
+            lines={lines}
             className="display-hero"
           />
-          <p className="mt-3 max-w-93 text-[17px] leading-7 font-medium lg:mt-2 lg:text-[19px] lg:leading-7.5">
-            Rydle puts your orders, your riders and your customers on the same delivery, so nobody
-            has to call and ask where it is.
+          <p className="mt-3 max-w-100 text-[17px] leading-7 font-bold lg:mt-2 lg:text-[19px] lg:leading-7.5">
+            {lead}
+          </p>
+          <p className="mt-2 max-w-93 text-[17px] leading-7 font-medium lg:text-[19px] lg:leading-7.5">
+            {children}
           </p>
           <SignUpLink className="mt-6" />
         </div>

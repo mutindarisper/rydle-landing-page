@@ -7,12 +7,14 @@ import logo from '../assets/logo-rydle.svg'
 import { links } from '../lib/links'
 
 const navItems = [
-  { label: 'See it work', href: '#demo' },
-  { label: 'Businesses', href: '#businesses' },
-  { label: 'Riders', href: '#riders' },
-  { label: 'Customers', href: '#customers' },
-  { label: 'Log in', href: links.logIn },
+  { label: 'See it work', href: '/#demo' },
+  { label: 'Businesses', href: '/#businesses' },
+  { label: 'Riders', href: '/#riders' },
+  { label: 'Customers', href: '/#customers' },
 ]
+
+const ctaClasses =
+  'items-center justify-center rounded-lg bg-brand font-bold text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline-ink'
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -34,7 +36,7 @@ export function Header() {
         aria-controls="main-nav"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Menu"
-        className="-mr-2.5 flex size-11 cursor-pointer items-center justify-center md:hidden"
+        className="order-last -mr-2.5 flex size-11 cursor-pointer items-center justify-center md:hidden"
       >
         <svg
           aria-hidden
@@ -53,7 +55,7 @@ export function Header() {
       <nav
         id="main-nav"
         aria-label="Main navigation"
-        className={`${isOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col border-t border-rule bg-paper px-gutter py-3 shadow-lg md:static md:flex md:flex-row md:gap-6 md:border-0 md:p-0 md:shadow-none`}
+        className={`${isOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col md:ml-auto border-t border-rule bg-paper px-gutter py-3 shadow-lg md:static md:flex md:flex-row md:gap-6 md:border-0 md:p-0 md:shadow-none`}
       >
         {navItems.map(({ label, href }) => (
           <a
@@ -65,7 +67,19 @@ export function Header() {
             {label}
           </a>
         ))}
+        <a href={links.signUp} className={`my-3 flex h-13 text-[17px] min-[360px]:hidden ${ctaClasses}`}>
+          Get started
+        </a>
       </nav>
+
+      {/* Stays in the bar on phones too, except the narrowest, where only the
+          one in the menu fits. */}
+      <a
+        href={links.signUp}
+        className={`ml-auto hidden h-11 px-4 text-[15px] whitespace-nowrap min-[360px]:flex md:ml-6 md:px-5 ${ctaClasses}`}
+      >
+        Get started
+      </a>
     </header>
   )
 }
