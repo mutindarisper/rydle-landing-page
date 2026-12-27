@@ -17,6 +17,7 @@ function unbroken(text: string) {
 export function FaqSection({ questions }: { questions: Faq[] }) {
   return (
     <section
+      id="faqs"
       aria-labelledby="faq-title"
       className="flex flex-col gap-10 px-gutter py-16 lg:min-h-[589px] lg:flex-row lg:justify-between lg:pt-24"
     >

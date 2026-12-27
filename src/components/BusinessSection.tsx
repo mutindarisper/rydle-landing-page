@@ -1,5 +1,5 @@
-import Image from 'next/image'
 import network from '../assets/delivery-network-illustration.svg'
+import { AnimatedIllustration } from './AnimatedIllustration'
 import { DisplayHeading } from './DisplayHeading'
 
 const points = [
@@ -46,7 +46,7 @@ export function BusinessSection() {
           ))}
         </ul>
       </div>
-      <Image
+      <AnimatedIllustration
         src={network}
         alt="Delivery network connecting a business and customers"
         width={685}

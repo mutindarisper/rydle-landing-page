@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import backdrop from '../assets/hero-backdrop-tile.svg'
 import city from '../assets/hero-city-tile.svg'
 import rider from '../assets/illustration-delivery-rider.svg'
+import { AnimatedIllustration } from './AnimatedIllustration'
 import { DisplayHeading } from './DisplayHeading'
 import { SignUpLink } from './SignUpLink'
 
@@ -59,7 +59,7 @@ export function Hero({ lines, lead, children }: HeroProps) {
             aria-hidden
             className="speed-line top-[74%] right-[97%] w-[15%] [animation-delay:-0.3s]"
           />
-          <Image
+          <AnimatedIllustration
             src={rider}
             loading="eager"
             alt="Delivery rider on a scooter"

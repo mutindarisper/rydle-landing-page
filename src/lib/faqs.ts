@@ -13,11 +13,7 @@ export const homeFaqs: Faq[] = [
     answer:
       'While the rider is online in the app, including between deliveries. Rydle stops collecting their location when they go offline.',
   },
-  {
-    question: 'How long are delivery records kept?',
-    answer:
-      'Up to 24 months after the delivery is completed, unless they are needed for longer for legal, accounting, security or dispute reasons.',
-  },
+ 
   {
     question: 'What do I need to sign up?',
     answer:
