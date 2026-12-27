@@ -23,7 +23,7 @@ export function CustomerPanel() {
           Where’s my order?
         </p>
 
-        <div className="mt-8 ml-auto w-full max-w-[430px] rounded-3xl rounded-br-[4px] bg-ink p-2 text-white lg:mt-12">
+        <div className="mt-8 ml-auto w-full max-w-[430px] rounded-3xl rounded-br-sm bg-ink p-2 text-white lg:mt-12">
           <div
             role="img"
             aria-label="Live map showing the rider on the way to the customer’s home"
