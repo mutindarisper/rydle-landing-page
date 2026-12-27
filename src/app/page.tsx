@@ -23,7 +23,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero
-          lines={['From order', 'to doorstep.']}
+          lines={['From order', 'to doorstep']}
           lead="Delivery management software for businesses with their own riders."
         >
           Rydle puts your orders, your riders and your customers on the same delivery, so nobody has

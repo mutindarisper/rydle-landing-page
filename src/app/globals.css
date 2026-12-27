@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   /* Page palette */
   --color-ink: #0d1412;
@@ -53,33 +53,25 @@
 }
 
 /*
- * The wide italic headline: Montserrat squashed to 83.33% of its height. A
- * transform doesn't change the space an element takes up, so the negative
- * margin gives back what the squash frees. That needs the height, which is why
- * every headline is exactly two unwrapped lines.
+ * The wide italic headline: Archivo at its widest. The sizes are the largest
+ * at which the headlines fit unwrapped on a phone.
  */
 @utility display {
-  --display-leading: 0.831;
-  --display-pad: 0.107em;
-  padding-block: var(--display-pad);
-  margin-bottom: calc(
-    (2em * var(--display-leading) + 2 * var(--display-pad)) * -0.1667
-  );
+  --display-leading: 1;
+  padding-block: 0.107em;
   font-family: var(--font-display);
-  font-size: min(10.8vw, max(50px, 4.97vw), 70.8px);
+  font-size: min(9.4vw, max(44px, 4.3vw), 61px);
+  font-stretch: 125%;
   font-style: italic;
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: var(--display-leading);
   white-space: nowrap;
-  transform: scaleY(0.8333);
-  transform-origin: 0 0;
 }
 
 @utility display-hero {
   --display-leading: 0.792;
-  --display-pad: 0.115em;
-  font-size: min(14vw, max(104px, 11.12vw), 158.4px);
+  font-size: min(12.2vw, max(90px, 9.6vw), 137px);
   letter-spacing: -0.035em;
 }
 

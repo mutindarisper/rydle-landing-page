@@ -16,7 +16,7 @@ const navItems = [
 ]
 
 const ctaClasses =
-  'items-center justify-center rounded-lg bg-brand font-bold text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline-ink'
+  'items-center justify-center rounded-full bg-brand text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline-ink'
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)

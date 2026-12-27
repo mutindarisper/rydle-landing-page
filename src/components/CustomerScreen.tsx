@@ -11,16 +11,16 @@ export function CustomerScreen({ view }: { view: DemoStage['customer'] }) {
   const isAssigned = view.times.length > 1
 
   return (
-    <div className="flex flex-col pt-4 pb-4 md:min-h-[601px]">
+    <div className="flex flex-col pt-4 pb-4 md:min-h-150.25">
       <div className="flex items-center justify-between gap-1 px-4">
         <Image src={logo} alt="" width={84} height={22} />
         <StatusPill tone={view.tone}>{view.status}</StatusPill>
       </div>
-      <h4 className="mt-3.5 min-h-[74px] px-4 font-bold">{view.message}</h4>
+      <h4 className="mt-3.5 min-h-18.5 px-4 font-bold">{view.message}</h4>
 
       <DeliveryMap src={map} width={262.47} height={204.587} marker={view.marker} />
 
-      <ol className="px-4 py-3 leading-[29px]">
+      <ol className="px-4 py-3 leading-7.25">
         {timelineSteps.map((step, index) => {
           const time = view.times[index]
           const isCurrent = index === view.times.length - 1
@@ -33,20 +33,20 @@ export function CustomerScreen({ view }: { view: DemoStage['customer'] }) {
                 />
                 {step}
               </span>
-              {time && <span className="text-xs leading-[29px] whitespace-nowrap">{time}</span>}
+              {time && <span className="text-xs leading-7.25 whitespace-nowrap">{time}</span>}
             </li>
           )
         })}
       </ol>
 
       <div className="mx-4 mt-auto flex items-start justify-between border-t border-app-line pt-3.5">
-        <p className="leading-[23px]">
+        <p className="leading-5.75">
           <span className="block text-[11.7px]">Your rider</span>
           <span className="font-bold">{isAssigned ? sampleOrder.rider : 'Not assigned'}</span>
         </p>
         <span
           aria-hidden
-          className={`rounded-[7px] bg-app-green p-[9px] transition-opacity ${isAssigned ? '' : 'opacity-27'}`}
+          className={`rounded-full bg-app-green p-2.25 transition-opacity ${isAssigned ? '' : 'opacity-27'}`}
         >
           <Image src={phoneIcon} alt="" width={23} height={23} />
         </span>

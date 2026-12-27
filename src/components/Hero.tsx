@@ -6,7 +6,7 @@ import { DisplayHeading } from './DisplayHeading'
 import { SignUpLink } from './SignUpLink'
 
 type HeroProps = {
-  /** At most as wide as "to doorstep.", which is what the type size allows. */
+  /** At most as wide as "to doorstep", which is what the type size allows. */
   lines: [string, string]
   /** Says plainly what Rydle is, for people and search engines alike. */
   lead: string
@@ -18,16 +18,16 @@ export function Hero({ lines, lead, children }: HeroProps) {
     <>
       <section
         aria-labelledby="hero-title"
-        className="relative min-h-[660px] bg-brand px-gutter pt-10 lg:min-h-[800px] lg:pt-15"
+        className="relative min-h-165 bg-brand px-gutter pt-10 lg:min-h-200 lg:pt-15"
       >
         {/* Two layers of city going by, the far one slower. */}
         <div aria-hidden className="absolute inset-0 overflow-hidden">
           <div
-            className="scenery bottom-0 h-[250px] [--duration:72s] [--tile:1610px]"
+            className="scenery bottom-0 h-62.5 [--duration:72s] [--tile:1610px]"
             style={{ backgroundImage: `url("${backdrop.src}")` }}
           />
           <div
-            className="scenery bottom-0 h-[190px] [--duration:21.5s] [--offset:91px] [--tile:1701px]"
+            className="scenery bottom-0 h-47.5 [--duration:21.5s] [--offset:91px] [--tile:1701px]"
             style={{ backgroundImage: `url("${city.src}")` }}
           />
         </div>
@@ -49,7 +49,7 @@ export function Hero({ lines, lead, children }: HeroProps) {
         </div>
 
         {/* The wheels hang 20px over the road below, hence the z-index. */}
-        <div className="absolute right-5 -bottom-3 z-10 w-[250px] sm:right-[max(20px,calc(var(--spacing-gutter)+3cqw))] lg:right-[calc(var(--spacing-gutter)+107px)] lg:-bottom-5 lg:w-[416px]">
+        <div className="absolute right-5 -bottom-3 z-10 w-62.5 sm:right-[max(20px,calc(var(--spacing-gutter)+3cqw))] lg:right-[calc(var(--spacing-gutter)+107px)] lg:-bottom-5 lg:w-104">
           <span aria-hidden className="speed-line top-[19%] right-[94%] w-[19%]" />
           <span
             aria-hidden
@@ -71,7 +71,7 @@ export function Hero({ lines, lead, children }: HeroProps) {
       </section>
 
       <div aria-hidden className="relative h-25 overflow-hidden bg-ink">
-        <div className="lane-markings scenery top-[47px] h-1.5 [--duration:0.7s] [--offset:-17px] [--tile:160px]" />
+        <div className="lane-markings scenery top-11.75 h-1.5 [--duration:0.7s] [--offset:-17px] [--tile:160px]" />
       </div>
     </>
   )

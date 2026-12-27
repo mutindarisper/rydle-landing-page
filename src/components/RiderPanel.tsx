@@ -14,15 +14,15 @@ export function RiderPanel() {
     <section
       id="riders"
       aria-labelledby="riders-title"
-      className="bg-sun py-16 pr-gutter pl-gutter lg:pt-[95px] lg:pr-12 lg:pb-[119px]"
+      className="bg-sun py-16 pr-gutter pl-gutter lg:pt-23.75 lg:pr-12 lg:pb-29.75"
     >
-      <DisplayHeading id="riders-title" lines={['Off shift.', 'Off the map.']} />
-      <p className="mt-4 max-w-[500px] text-[17px] text-pretty leading-7 lg:text-[19px] lg:leading-7.5">
+      <DisplayHeading id="riders-title" lines={['Off shift', 'Off the map']} />
+      <p className="mt-4 max-w-125 text-[17px] text-pretty leading-7 lg:text-[19px] lg:leading-7.5">
         Riders decide when they’re online. While they are, you can see who’s nearby and ready to go.
         When they switch off, so does location sharing.
       </p>
 
-      <div className="relative mt-10 max-w-[652px]">
+      <div className="relative mt-10 max-w-163">
         <div className="relative mx-auto w-[91%] overflow-hidden rounded-3xl">
           <Image
             src={riderMap}
@@ -43,7 +43,7 @@ export function RiderPanel() {
         <div className="absolute inset-x-0 bottom-0 flex h-16 items-center rounded-3xl bg-white px-4 shadow-[0_4px_19px_#00000021] sm:inset-x-4 sm:bottom-4 sm:h-18">
           <span
             aria-hidden
-            className={`mr-[11px] size-3 rounded-full transition-colors ${isOnline ? 'bg-app-green' : 'bg-app-muted'}`}
+            className={`mr-2.75 size-3 rounded-full transition-colors ${isOnline ? 'bg-app-green' : 'bg-app-muted'}`}
           />
           <span aria-hidden className="text-xl font-extrabold sm:text-[23px]">
             {isOnline ? 'Online' : 'Offline'}
