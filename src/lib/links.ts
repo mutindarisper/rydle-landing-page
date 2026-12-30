@@ -4,7 +4,7 @@ export const links = {
   signUp: `${APP_URL}/signup`,
   terms: `${APP_URL}/terms`,
   privacy: `${APP_URL}/privacy`,
-  support: 'support@getrydle.app',
+  support: 'support@getrydle.com',
 }
 
 /** Where this page itself lives. The app is on another domain, above. */
